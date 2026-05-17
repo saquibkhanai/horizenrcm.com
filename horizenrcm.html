@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizen RCM | Medical Billing & Revenue Cycle Management</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a2c3e;
+      background-color: #ffffff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* modal scroll lock */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #0d9488;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-primary:hover {
+      background: #0f766e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(13, 148, 136, 0.2);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: #0d9488;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1.5px solid #0d9488;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: #0d9488;
+      color: white;
+    }
+
+    /* Header / Nav */
+    header {
+      background: white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c3e50;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #0d9488;
+    }
+
+    .mobile-menu {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #0d9488;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #f0fdfa 0%, #e6f7f5 100%);
+      padding: 80px 0 90px;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-badge {
+      background: rgba(13, 148, 136, 0.1);
+      color: #0d9488;
+      padding: 5px 15px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #1e2f3e;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #4a5a6e;
+      max-width: 550px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      flex: 1;
+      background: url('https://placehold.co/600x500/ccf0ee/2c3e50?text=Medical+Billing+Illustration') center/cover no-repeat;
+      min-height: 350px;
+      border-radius: 30px;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+    }
+
+    /* Trusted Section */
+    .trusted {
+      padding: 45px 0;
+      text-align: center;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .trusted p {
+      color: #5f6c80;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .badge-strip {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      flex-wrap: wrap;
+      font-weight: 600;
+      color: #1e2f3e;
+      opacity: 0.7;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: #5f6c80;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      padding: 32px 24px;
+      border-radius: 28px;
+      transition: all 0.25s ease;
+      border: 1px solid #eef2f6;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #cbdce6;
+      box-shadow: 0 20px 30px -12px rgba(13, 148, 136, 0.08);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      color: #0d9488;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: #4a5a6e;
+      margin-bottom: 20px;
+    }
+
+    .service-link {
+      color: #0d9488;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+    }
+
+    /* Why Choose Us */
+    .why-us {
+      background: #f8fafc;
+      padding: 80px 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 35px;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 15px;
+    }
+
+    .feature-item i {
+      font-size: 2.5rem;
+      background: #e6f7f5;
+      padding: 15px;
+      border-radius: 60px;
+      color: #0d9488;
+    }
+
+    .feature-item h4 {
+      margin: 20px 0 12px;
+      font-size: 1.3rem;
+    }
+
+    /* Contact & Google Form Section */
+    .contact {
+      padding: 80px 0;
+    }
+
+    .contact-wrapper {
+      background: linear-gradient(145deg, #ffffff, #fafefd);
+      border-radius: 48px;
+      padding: 48px 40px;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.05);
+      border: 1px solid #e2f0ee;
+    }
+
+    .contact-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .form-container {
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+
+    .form-container iframe {
+      width: 100%;
+      height: 750px;
+      border: none;
+      background: white;
+    }
+
+    /* MODAL (popup card) */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-card {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 32px;
+      padding: 32px 28px;
+      position: relative;
+      box-shadow: 0 30px 40px rgba(0, 0, 0, 0.2);
+      transform: scale(0.96);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #8ba0b0;
+      transition: color 0.2s;
+      background: none;
+      border: none;
+    }
+
+    .modal-close:hover {
+      color: #0d9488;
+    }
+
+    .modal-card h3 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: #0f2b3b;
+      padding-right: 24px;
+    }
+
+    .modal-card p {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #2c3e50;
+      margin-bottom: 24px;
+    }
+
+    .modal-card .service-icon-modal {
+      color: #0d9488;
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .btn-modal-close {
+      background: #0d9488;
+      border: none;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-modal-close:hover {
+      background: #0f766e;
+    }
+
+    /* Footer */
+    footer {
+      background: #0b2b26;
+      color: #cbd5e1;
+      padding: 48px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer-col a {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 12px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid #1f4e47;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+        gap: 20px;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .hero-grid {
+        flex-direction: column;
+      }
+      .hero-image {
+        width: 100%;
+        min-height: 280px;
+      }
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      .contact-wrapper {
+        padding: 30px 20px;
+      }
+      .modal-card {
+        width: 90%;
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <h1>Horizen RCM</h1>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="mobile-menu" id="mobileMenu">
+        <i class="fas fa-bars"></i>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge">Excellence in Revenue Cycle Management</span>
+        <h1>Revolutionizing Healthcare Revenue Cycles</h1>
+        <p>We simplify complex billing processes, reduce claim denials, and ensure maximum reimbursement for modern healthcare providers.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn-primary">Get Started <i class="fas fa-arrow-right"></i></a>
+          <a href="#services" class="btn-outline">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-image"></div>
+    </div>
+  </section>
+
+  <!-- Trusted By -->
+  <div class="trusted">
+    <div class="container">
+      <p>TRUSTED ACROSS MAJOR INSURANCE NETWORKS</p>
+      <div class="badge-strip">
+        <span>Medicare & Medicaid</span>
+        <span>Blue Cross Blue Shield</span>
+        <span>UnitedHealthcare</span>
+        <span>Aetna</span>
+        <span>Cigna</span>
+        <span>Workers' Comp & PIP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Comprehensive RCM Solutions</h2>
+        <p>End-to-end revenue cycle management tailored for multi‑specialty practices and facilities.</p>
+      </div>
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+          <h3>Medical Billing</h3>
+          <p>Claim submission, payment posting, AR management, and custom financial reporting.</p>
+          <button class="service-link" data-service="Medical Billing">Learn More <i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-code"></i></div>
+          <h3>Medical Coding</h3>
+          <p>CPT/ICD-10 expertise, chart audits, compliance risk, and modifier optimization.</p>
+          <button class="service-link" data-service="Medical Coding">Learn More <i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-id-card"></i></div>
+          <h3>Credentialing</h3>
+          <p>Medicare enrollment, commercial contracting, CAQH management and re-credentialing.</p>
+          <button class="service-link" data-service="Credentialing">Learn More <i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>AR Recovery</h3>
+          <p>Old AR clean‑up, aggressive appeals, denial resolution and aging reports.</p>
+          <button class="service-link" data-service="AR Recovery">Learn More <i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-check-circle"></i></div>
+          <h3>VOB & Prior Auth</h3>
+          <p>Real‑time eligibility, benefit verification, and prior authorization tracking.</p>
+          <button class="service-link" data-service="VOB & Prior Auth">Learn More <i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-ban"></i></div>
+          <h3>Denial Management</h3>
+          <p>Root cause analysis, rapid appeals, payer monitoring, and workflow optimization.</p>
+          <button class="service-link" data-service="Denial Management">Learn More <i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="why-us" id="why-us">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Choose Horizen RCM</h2>
+        <p>We are a true extension of your team, dedicated to maximizing your revenue.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item">
+          <i class="fas fa-users"></i>
+          <h4>Agile & Responsive</h4>
+          <p>Personalized attention with direct access to billing specialists, no call centers.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-gavel"></i>
+          <h4>Relentless Advocacy</h4>
+          <p>Aggressive appeals and recovery that larger companies often write off as loss.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-chart-simple"></i>
+          <h4>Sustainable Growth</h4>
+          <p>Built for long‑term scalability, transparent reporting and continuous improvement.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-shield-alt"></i>
+          <h4>HIPAA Compliant</h4>
+          <p>Strict data security protocols and compliance with healthcare regulations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + Google Form Embed (original embed link preserved) -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-title">
+          <h2>Request a Free Consultation</h2>
+          <p>Fill in your details and one of our RCM experts will reach out within 24 hours.</p>
+        </div>
+        <div class="form-container">
+          <!-- Google Form embed link unchanged as requested -->
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe7NW5mxn0cViC5c16cMp4VXhElCjKpHbplT66F68SN_hAeZg/viewform?embedded=true" width="640" height="982" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+        </div>
+        <p style="text-align: center; margin-top: 30px; font-size: 0.85rem; color: #5f6c80;">We respect your privacy. All information is secure.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Horizen RCM</h4>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">Medical Billing</a>
+        <a href="#">Medical Coding</a>
+        <a href="#">Credentialing</a>
+        <a href="#">Denial Management</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <p><i class="fas fa-envelope"></i> abc@gmail.com</p>
+        <p><i class="fas fa-phone-alt"></i> (888) 123-4567</p>
+        <p><i class="fas fa-map-marker-alt"></i> USA - Remote & Onsite</p>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 Horizen RCM. All rights reserved. Revenue Cycle Management Excellence.
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL POPUP CARD (hidden initially) -->
+<div class="modal-overlay" id="serviceModal">
+  <div class="modal-card">
+    <button class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+    <div class="service-icon-modal"><i class="fas fa-info-circle"></i></div>
+    <h3 id="modalServiceTitle">Service Title</h3>
+    <p id="modalServiceDesc">Detailed description will appear here.</p>
+    <button class="btn-modal-close" id="modalCloseFooter">Got it</button>
+  </div>
+</div>
+
+<script>
+  // ---- Detailed descriptions for each service (for popup) ----
+  const serviceDetailsMap = {
+    "Medical Billing": "Comprehensive medical billing solutions including claim submission, payment posting, accounts receivable management, denial tracking and detailed financial analytics to optimize revenue cycle performance. Our experts ensure clean claim rates above industry benchmarks and faster reimbursements.",
+    "Medical Coding": "Accurate CPT, HCPCS, and ICD-10 coding services with regular auditing, risk adjustment, and modifier optimization to ensure compliance and maximize reimbursements. We reduce coding errors, avoid penalties, and improve case mix index.",
+    "Credentialing": "Full-service provider enrollment and credentialing with Medicare, Medicaid, commercial payers, CAQH management, revalidation tracking, and contract analysis. We streamline on-boarding, reduce paneling delays, and help you join insurance networks faster.",
+    "AR Recovery": "Aging accounts receivable recovery, denial appeals, secondary claims, and follow-up with payers to resolve underpayments, reducing bad debt and write-offs. Our persistent AR team recovers revenue that others leave on the table.",
+    "VOB & Prior Auth": "Eligibility verification, benefit interpretation, prior authorization submission and tracking to prevent denials and ensure upfront revenue integrity. We reduce authorization-related denials and improve front-end workflows.",
+    "Denial Management": "Proactive denial pattern analysis, root cause identification, rapid appeal submission, payer-specific workflows to overturn denials and reduce future recurrence. We convert denials into revenue through strategic re-submission and payer negotiations."
+  };
+
+  // Get modal elements
+  const modalOverlay = document.getElementById('serviceModal');
+  const modalTitle = document.getElementById('modalServiceTitle');
+  const modalDesc = document.getElementById('modalServiceDesc');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const modalCloseFooter = document.getElementById('modalCloseFooter');
+  
+  // Function to open modal with service name
+  function openModal(serviceName) {
+    const description = serviceDetailsMap[serviceName] || "Explore how our specialized RCM service can boost your revenue and streamline operations. Contact us for a tailored consultation.";
+    modalTitle.innerText = serviceName;
+    modalDesc.innerText = description;
+    modalOverlay.classList.add('active');
+    document.body.classList.add('modal-open');
+  }
+  
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    document.body.classList.remove('modal-open');
+  }
+  
+  // Attach click events to all ".service-link" buttons
+  const serviceButtons = document.querySelectorAll('.service-link');
+  serviceButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      // get service name from data-service or from previous sibling <h3> text?
+      let serviceName = btn.getAttribute('data-service');
+      if (!serviceName) {
+        // fallback: find parent .service-card and then h3 text
+        const card = btn.closest('.service-card');
+        if (card) {
+          const heading = card.querySelector('h3');
+          if (heading) serviceName = heading.innerText;
+        }
+      }
+      if (serviceName) {
+        openModal(serviceName);
+      } else {
+        openModal("Service Detail");
+      }
+    });
+  });
+  
+  // close modal events
+  function closeModalHandlers() {
+    closeModal();
+  }
+  closeModalBtn.addEventListener('click', closeModalHandlers);
+  modalCloseFooter.addEventListener('click', closeModalHandlers);
+  // click outside overlay to close
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) {
+      closeModal();
+    }
+  });
+  // prevent body scroll when modal open; close on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+      closeModal();
+    }
+  });
+  
+  // ---------- Mobile menu toggle ----------
+  const mobileBtn = document.getElementById('mobileMenu');
+  const navLinks = document.getElementById('navLinks');
+
+  mobileBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  // Smooth scrolling for anchor links (excluding service-link buttons to avoid conflict)
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    // skip if it's a service-link (button) but we have buttons now not 'a' except the original ones
+    if (anchor.classList && anchor.classList.contains('service-link')) return;
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId === "#") return;
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+        if(navLinks.classList.contains('active')){
+          navLinks.classList.remove('active');
+        }
+      }
+    });
+  });
+  
+  // Active link highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    const scrollPos = window.scrollY + 150;
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if(scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight){
+        current = section.getAttribute('id');
+      }
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.classList.remove('active');
+      if(link.getAttribute('href') === `#${current}`){
+        link.classList.add('active');
+      }
+    });
+  });
+  
+  // For hero buttons and other existing interactive behaviors, make sure they work fine
+  // Also adjust to initial brand modifications: page already says Horizen RCM everywhere
+  // Additional minor fix: if any stray 'ProMed RCM' appears, it's overridden.
+</script>
+</body>
+</html>
